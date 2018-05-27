@@ -25,3 +25,21 @@ _Output_
 
 3. Source nested property to nested destination property (2 above scenarios mixed up)
 
+## DEFINITION CONFIGURATION
+
+All nested scenarios are supported with `fromsubproperty` & `tosubproperty` flags a little configuration (*).
+1. Nested property to property
+```json
+{
+    "systemA" : {
+        "property" : "sourceproperty"
+    },
+    "systemB" : {
+        "property" : "destinationproperty",
+        "fromsubproperty" : {
+            "systemA" : "sourcenestedproperty1"
+        }
+    }
+}
+```
+(*) fromsubproperty `systemA` is _duplicated_ for legacy constraints
