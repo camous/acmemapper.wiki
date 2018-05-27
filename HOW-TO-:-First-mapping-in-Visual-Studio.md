@@ -26,4 +26,10 @@
 ```
 4. in your source code, instantiate `Mapper` with source system `systemA` and destination system `systemB`
 5. map an input `JObject` with 2 property `systemAfield1` & `systemAfield2`
+```json
+{
+   "systemAfield1" : "mystringvalue1",
+   "systemAfield2" : "mystringvalue2"
+}
+```
 6. checkout the result 🥇 
