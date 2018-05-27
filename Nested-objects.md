@@ -1,0 +1,1 @@
+ACMEMAPPER supports basic nested/composed objects with limit of 2 levels.
