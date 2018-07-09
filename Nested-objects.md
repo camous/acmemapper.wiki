@@ -16,7 +16,7 @@ _input_ : systemSource
 }
 ```
 
-1. Nested to flat property
+### Nested to flat property
 _configuration_
 ```json
 {
@@ -37,7 +37,7 @@ _ouput_
 }
 ```
 
-2. Flat to nested property
+### Flat to nested property
 _configuration_
 ```json
 {
@@ -60,7 +60,7 @@ _ouput_
 }
 ```
 
-2. Nested to nested property
+### Nested to nested property
 _configuration_
 ```json
 {
