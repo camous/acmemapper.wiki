@@ -1,45 +1,85 @@
-`ACMEMAPPER` supports basic nested/composed objects with limit of 2 levels:
-1. Source nested property to property
+`ACMEMAPPER` supports basic nested/composed objects with limit of 1 level either for source or destination object
 
-_Input_
-```json
-{
-    "sourceproperty" : {
-        "sourcenestedproperty1" : "value1",
-        "sourcenestedproperty2" : "value2"
-    }
-}
-```
-
-2. Property to destination nested property
-
-_Output_
-```json
-{
-    "destinationproperty" : {
-        "destinationnestedproperty1" : "value1",
-        "destinationnestedproperty2" : "value2"
-    }
-}
-```
-
-3. Source nested property to nested destination property (2 above scenarios mixed up)
+3. Source nested property to nested destination property (2 above scenarios mixed)
 
 ## DEFINITION CONFIGURATION
 
-All nested scenarios are supported with `fromsubproperty` & `tosubproperty` flags a little configuration (*).
-1. Nested property to property
+All nested scenarios are configured with `fromsubproperty` & `tosubproperty` property.
+
+_input_ : systemSource
 ```json
 {
-    "systemA" : {
-        "property" : "sourceproperty"
-    },
-    "systemB" : {
-        "property" : "destinationproperty",
-        "fromsubproperty" : {
-            "systemA" : "sourcenestedproperty1"
-        }
+    "flatproperty" : "hello flat value",
+    "nestedproperty" : {
+        "nestedvalue" : "hello nested value"
     }
 }
 ```
-(*) fromsubproperty `systemA` is _duplicated_ for legacy constraints
+
+1. Nested to flat property
+_configuration_
+```json
+{
+    "systemSource" : {
+        "property" : "nestedproperty"
+    },
+    "systemDestination" : {
+        "property" : "flatdestinationproperty",
+        "fromsubproperty" : "nestedvalue"
+    }
+}
+```
+
+_ouput_
+```json
+{
+    "flatdestinationproperty" : "hello nested value"
+}
+```
+
+2. Flat to nested property
+_configuration_
+```json
+{
+    "systemSource" : {
+        "property" : "flatproperty"
+    },
+    "systemDestination" : {
+        "property" : "nesteddestinationproperty",
+        "tosubproperty" : "nestedsubproperty"
+    }
+}
+```
+
+_ouput_
+```json
+{
+    "nesteddestinationproperty" : {
+        "nestedsubproperty" : "hello flat value"
+    }
+}
+```
+
+2. Nested to nested property
+_configuration_
+```json
+{
+    "systemSource" : {
+        "property" : "nestedproperty"
+    },
+    "systemDestination" : {
+        "property" : "nesteddestinationproperty",
+        "fromsubproperty" : "nestedvalue",
+        "tosubproperty" : "nestedsubproperty"
+    }
+}
+```
+
+_ouput_
+```json
+{
+    "nesteddestinationproperty" : {
+        "nestedsubproperty" : "hello nested value"
+    }
+}
+```
