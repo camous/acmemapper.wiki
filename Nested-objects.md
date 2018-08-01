@@ -1,7 +1,5 @@
 `ACMEMAPPER` supports basic nested/composed objects with limit of 1 level either for source or destination object
 
-3. Source nested property to nested destination property (2 above scenarios mixed)
-
 ## DEFINITION CONFIGURATION
 
 All nested scenarios are configured with `fromsubproperty` & `tosubproperty` property.
